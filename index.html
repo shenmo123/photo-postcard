@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用自己的照片和留言做一张明信片，实时预览，下载为 PNG。">
+  <meta name="theme-color" content="#f9f6ed">
+  <title>明信片工坊 · Postcard Studio</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="明信片工坊首页">
+        <span class="brand-icon" aria-hidden="true"><i class="icon icon-mail"></i></span>
+        <span>明信片工坊</span>
+      </a>
+      <span class="wordmark" lang="en">POSTCARD STUDIO</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow" lang="en">GREETINGS FROM YOU</p>
+      <h1 id="page-title">把回忆，做成<span>明信片。</span></h1>
+      <p class="intro-copy">选一张喜欢的照片，写下几句话，把这一刻留给想念的人。</p>
+    </section>
+
+    <div class="workspace">
+      <section class="editor" aria-labelledby="editor-title">
+        <h2 id="editor-title">制作明信片</h2>
+        <p class="section-copy">从你的照片开始</p>
+
+        <div class="field">
+          <label class="field-label" for="photo-input">照片</label>
+          <label class="dropzone" id="dropzone">
+            <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-describedby="photo-hint">
+            <span class="upload-icon" aria-hidden="true"><i class="icon icon-picture"></i></span>
+            <span class="upload-title" id="photo-label">点击或拖放照片</span>
+            <span class="upload-hint" id="photo-hint">JPG、PNG、WebP · 最大 20 MB</span>
+          </label>
+          <p class="error" id="photo-error" role="alert" hidden></p>
+        </div>
+
+        <fieldset class="field styles">
+          <legend class="field-label">版式</legend>
+          <div class="style-options">
+            <label class="style-option">
+              <input type="radio" name="design" value="classic" checked>
+              <span class="style-tile"><i class="swatch swatch-classic" aria-hidden="true"></i>经典</span>
+            </label>
+            <label class="style-option">
+              <input type="radio" name="design" value="film">
+              <span class="style-tile"><i class="swatch swatch-film" aria-hidden="true"></i>胶片</span>
+            </label>
+            <label class="style-option">
+              <input type="radio" name="design" value="full">
+              <span class="style-tile"><i class="swatch swatch-full" aria-hidden="true"></i>全幅</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="card-title">标题 <span>选填</span></label>
+          <input class="text-control" id="card-title" type="text" maxlength="40" placeholder="例如 海风来信">
+        </div>
+
+        <div class="field message-field">
+          <label class="field-label" for="card-message">留言 <span>选填</span></label>
+          <textarea class="text-control" id="card-message" rows="2" maxlength="80" placeholder="写点只属于这个瞬间的话"></textarea>
+        </div>
+
+        <button class="download" id="download" type="button" disabled>
+          <i class="icon icon-download" aria-hidden="true"></i>
+          下载明信片
+        </button>
+        <p class="sr-only" id="download-status" role="status"></p>
+      </section>
+
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-heading">
+          <h2 id="preview-title">预览</h2>
+          <span class="preview-type" id="preview-type">示例照片</span>
+        </div>
+        <div class="preview-board">
+          <figure class="postcard">
+            <canvas id="postcard" width="1500" height="1000" role="img" aria-label="明信片预览">你的浏览器需要支持 Canvas 才能预览明信片。</canvas>
+          </figure>
+          <div class="preview-meta"><span>1500 × 1000 px</span><span>PNG 图像</span></div>
+        </div>
+        <p class="privacy"><i class="icon icon-lock" aria-hidden="true"></i> 照片仅在你的浏览器里处理</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><span lang="en">POSTCARD STUDIO</span><span>照片明信片制作工具</span></footer>
+</body>
+</html>
